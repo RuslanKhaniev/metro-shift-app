@@ -2394,8 +2394,11 @@ function isOnlyStateHoliday(dateObj) {
         let baseForSplit = nakedTariff;
 
         // На смену, датированную праздником, разрывная надбавка не начисляется
-        // (в квитке метро парная непраздничная часть разрыва её получает, праздничная — нет)
-        let safeSplit = (isShortBreak || isMedical || dayHol) ? false : isSplit;
+        // (в квитке метро парная непраздничная часть разрыва её получает, праздничная — нет).
+        // Не допуск разрывные НЕ снимает: квиток 11/2026 — пара 09–10.11 с не допуском оплачена
+        // как резерв на поверхности (0038, голая ставка) и с разрывными 30% от той же голой
+        // ставки (0058 «ДоплЗаСменуРаздРезПов», 11,04 ч = 1 695,88)
+        let safeSplit = (isShortBreak || dayHol) ? false : isSplit;
         let safeShift = (isRes || isMedical) ? { ...shift, customMentor: false } : shift;
                 
         const bonuses = calculateBonuses(baseForSplit, settings, safeShift, safeSplit, isTech, profileRate);
