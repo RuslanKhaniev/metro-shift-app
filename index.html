@@ -2477,7 +2477,9 @@ function isOnlyStateHoliday(dateObj) {
             valClass: bonuses.class, valSen: bonuses.sen, valSenior: bonuses.senior,
             valPersonal: bonuses.personal,
             valMentor: bonuses.mentor, valPrem: actualPremium,
-            mentorHours: (isMentor && !isMedical && !isTech) ? (lineWorkHours + (!isRes ? mainHours : 0)) : 0,
+            // Смена с техучёбой — тоже со стажёром: деньги за неё начисляются (bonuses.mentor),
+            // значит и часы считаем (квиток 11/2026: 0540 99,86 ч — 13.11 с техучёбой в них есть)
+            mentorHours: (isMentor && !isMedical) ? (lineWorkHours + (!isRes ? mainHours : 0)) : 0,
             // Передаем эти данные специально для Сводки:
             holidayHours: holidayHours,       // часы внутри календарного праздника
             holidaySurcharge: holidaySurcharge // доплата за них (вторая половинка x2)
